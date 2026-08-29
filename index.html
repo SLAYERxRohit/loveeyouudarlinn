@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Доброе утро, Веста ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Caveat:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="progressbar"></div>
+<div id="topbar">
+  <button class="pillbtn" id="langToggle">EN / RU</button>
+  <div style="pointer-events:auto; display:flex; gap:8px;">
+    <button class="pillbtn" id="achBtn">🏆 <span id="achCount">0</span></button>
+  </div>
+</div>
+
+<div id="sky">
+  <div id="stars"></div>
+  <div class="snowfield" id="snowfield"></div>
+  <div id="moon" title="?"></div>
+  <div id="sun"></div>
+</div>
+
+<div id="navdots"></div>
+<div id="toastWrap"></div>
+<canvas id="confettiCanvas"></canvas>
+<button id="soundToggle" title="Sound">🔇</button>
+
+<div id="app">
+
+<!-- ============================================================
+     SECTION 0 — OPENING
+============================================================ -->
+<section id="sec-open" data-nav="Утро">
+  <div class="section-inner">
+    <p class="eyebrow" id="openPre">02:47 где-то там...</p>
+    <p class="sub reveal" id="openLine1">Meanwhile, one idiot in India is making something for Vesta.</p>
+    <p class="sub reveal" id="openLine2" style="margin-top:8px;">Расчёт усилий бойфренда...</p>
+    <p class="sub reveal" id="openLine3" style="margin-top:8px; color:var(--sunrise-gold);">ОШИБКА: слишком много любви. Система перегрелась. ❤️</p>
+
+    <div class="mt-lg reveal" id="openMain">
+      <div class="kitty-badge">🎀🐱</div>
+      <p class="eyebrow">Веста, я кое-что приготовил для тебя...</p>
+      <h1 class="big-title" style="font-size:clamp(1.6rem,7vw,2.4rem)">a tiny world made just for you</h1>
+      <button class="btn mt-lg" id="openBtn">Открыть моё утро ☀️</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN GREETING (revealed after button) -->
+<section id="sec-greet" class="hidden" data-nav="Привет">
+  <div class="section-inner">
+    <div class="kitty-badge">🐾❤️🐾</div>
+    <p class="eyebrow">Доброе утро</p>
+    <h1 class="big-title" id="typedGreeting" style="font-size:clamp(2.4rem,10vw,4rem)"></h1>
+    <p class="sub mt" id="greetSub" style="opacity:0; transition:opacity 1s ease;">From Rohit, with approximately 87% more effort than yesterday.</p>
+    <p class="small mt" style="opacity:0; transition:opacity 1s ease 0.4s;" id="greetSub2">(Yes, I measured it. No, the methodology was not scientific.)</p>
+    <button class="btn ghost mt-lg reveal" id="scrollDownBtn">Keep going ↓</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 1 — LOVE LETTER
+============================================================ -->
+<section id="sec-letter" data-nav="Письмо">
+  <div class="section-inner">
+    <p class="eyebrow reveal">I need you to know something</p>
+    <div id="letterBody" style="text-align:left;"></div>
+    <div class="reveal mt-lg" id="hugTrigger" style="display:none; text-align:center;">
+      <button class="btn" id="hugBtn">Virtual hug 🤗</button>
+      <p class="small mt" id="hugResult" style="min-height:20px;"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 2 — I LISTENED
+============================================================ -->
+<section id="sec-listen" data-nav="Услышал">
+  <div class="section-inner">
+    <p class="eyebrow reveal">I listened.</p>
+    <h2 class="big-title reveal" style="font-size:clamp(1.6rem,6vw,2.2rem); margin-bottom:22px;">Not to defend myself. Just to hear it.</h2>
+    <div id="listenList"></div>
+    <div class="glass mt-lg reveal" id="listenFinal" style="display:none;">
+      <p class="eyebrow" style="margin-bottom:6px;">So what am I going to do?</p>
+      <h3 style="font-size:1.6rem;">Show you.</h3>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 3 — PROOF CARDS
+============================================================ -->
+<section id="sec-proof" data-nav="Доказательства">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Words are easy.</p>
+    <h2 class="big-title reveal" style="font-size:clamp(1.6rem,6vw,2.2rem); margin-bottom:20px;">So here's some evidence.</h2>
+    <div class="grid" id="proofGrid"></div>
+    <div id="phoneNotifWrap" class="mt-lg" style="display:none;">
+      <div class="glass" style="text-align:left; max-width:280px; margin:0 auto;">
+        <p style="font-size:.75rem; opacity:.6;">Vesta ❤️</p>
+        <p style="font-weight:600;" id="fakeText">hey</p>
+      </div>
+      <p class="small mt">Evidence suggests I am still down horrendous.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4 — ARCADE INTRO
+============================================================ -->
+<section id="sec-arcade-intro" data-nav="Аркада">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Chapter 04</p>
+    <h1 class="big-title reveal" style="font-size:clamp(2rem,8vw,3rem);">Vesta's Boyfriend Arcade</h1>
+    <p class="sub reveal mt">If you genuinely think Rohit has been slacking on boyfriend duties, this is your floor. Take it.</p>
+    <button class="btn mt-lg reveal" onclick="document.getElementById('sec-slap').scrollIntoView({behavior:'smooth'})">Enter the arcade →</button>
+  </div>
+</section>
+
+<!-- GAME 1: SLAP ROHIT -->
+<section id="sec-slap" data-nav="Slap">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Game 01</p>
+    <h2 class="big-title reveal" style="font-size:clamp(1.6rem,6vw,2.2rem);">Okay Vesta... you have the floor.</h2>
+    <div id="rohit-avatar" class="reveal">
+      <svg id="rohit-face" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="75" cy="75" r="60" fill="#e8a874"/>
+        <circle cx="55" cy="68" r="6" fill="#1c1730" id="eyeL"/>
+        <circle cx="95" cy="68" r="6" fill="#1c1730" id="eyeR"/>
+        <path d="M50 100 Q75 118 100 100" stroke="#1c1730" stroke-width="4" fill="none" stroke-linecap="round" id="mouth"/>
+        <path d="M35 45 Q75 20 115 45 Q110 30 75 28 Q40 30 35 45 Z" fill="#2b1d12"/>
+      </svg>
+      <div class="slapfx" id="slapfxEl">💥</div>
+    </div>
+    <p id="slapcount" class="reveal">0</p>
+    <p class="small reveal">slaps received</p>
+    <button class="btn reveal mt" id="slapBtn">👋 SLAP ROHIT</button>
+    <p id="slapmsg" class="reveal"></p>
+  </div>
+</section>
+
+<!-- GAME 2: CATCH HEARTS -->
+<section id="sec-catch" data-nav="Catch">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Game 02</p>
+    <h2 class="big-title reveal" style="font-size:clamp(1.6rem,6vw,2.2rem);">Catch the hearts</h2>
+    <p class="sub reveal mt" style="margin-bottom:14px;">30 seconds. Move your basket. Avoid the potato. It's not that deep.</p>
+    <div id="catchWrap" class="reveal">
+      <div class="catch-hud"><span>Score: <b id="catchScore">0</b></span><span id="catchTimer">30s</span></div>
+      <canvas id="catchCanvas" width="360" height="480"></canvas>
+      <button class="btn mt" id="catchStart">Start</button>
+      <p class="small mt" id="catchResult"></p>
+    </div>
+  </div>
+</section>
+
+<!-- GAME 3: DISTANCE BOSS FIGHT -->
+<section id="sec-boss" data-nav="Boss">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Game 03 — Boss Fight</p>
+    <h2 class="big-title reveal" style="font-size:clamp(1.8rem,7vw,2.6rem);">THE DISTANCE</h2>
+    <p class="sub reveal" style="margin:8px 0 4px;">HP</p>
+    <div id="bossbarwrap" class="reveal"><div id="bossbar"></div></div>
+    <p id="bossline" class="reveal">"You can't defeat me."</p>
+    <div class="attackbtns reveal" id="attackBtns">
+      <button data-dmg="12">❤️ Love</button>
+      <button data-dmg="10">📞 Call</button>
+      <button data-dmg="14">😂 Laugh</button>
+      <button data-dmg="9">🤗 Hug</button>
+      <button data-dmg="11">💋 Kiss</button>
+      <button data-dmg="20">✈️ Russia</button>
+    </div>
+    <div id="bossWin" class="glass mt-lg reveal" style="display:none;">
+      <p class="eyebrow" style="margin-bottom:6px;">DISTANCE DEFEATED</p>
+      <p>Two people. Two countries. One relationship.</p>
+      <p class="small mt">2 years to go. Then Russia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GAME 4: QUIZ -->
+<section id="sec-quiz" data-nav="Quiz">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Game 04</p>
+    <h2 class="big-title reveal" style="font-size:clamp(1.6rem,6vw,2.2rem);">How well do you know Rohit?</h2>
+    <div class="glass mt reveal" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- GAME 5: MEMORY MATCH -->
+<section id="sec-memory" data-nav="Memory">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Game 05 <span class="kitty-tiny">🐾</span></p>
+    <h2 class="big-title reveal" style="font-size:clamp(1.6rem,6vw,2.2rem);">Memory match</h2>
+    <p class="sub reveal mt" style="margin-bottom:14px;">Flip two at a time. Find every pair.</p>
+    <div class="memory-grid reveal" id="memoryGrid"></div>
+    <p class="small mt" id="memoryStatus">Moves: 0</p>
+  </div>
+</section>
+
+<!-- GAME 6: REASONS I LOVE YOU GENERATOR -->
+<section id="sec-reasons" data-nav="Reasons">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Game 06</p>
+    <h2 class="big-title reveal" style="font-size:clamp(1.6rem,6vw,2.2rem);">Reasons I love you</h2>
+    <div class="glass mt reveal" id="reasonCard" style="min-height:80px; display:flex; align-items:center; justify-content:center; font-family:var(--display); font-size:1.25rem;">Tap the button to find out why.</div>
+    <button class="btn mt reveal" id="reasonBtn">Give me another reason 🐱</button>
+    <p class="small mt" id="reasonCount">0 reasons discovered</p>
+  </div>
+</section>
+
+<!-- GAME 7: DISTANCE CLICKER -->
+<section id="sec-clicker" data-nav="Clicker">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Game 07</p>
+    <h2 class="big-title reveal" style="font-size:clamp(1.6rem,6vw,2.2rem);">Distance clicker</h2>
+    <p class="sub reveal mt">6,000 km between us. Let's fix that, one click at a time.</p>
+    <div id="bossbarwrap" class="reveal" style="margin-top:18px;"><div id="clickerBar" style="height:100%; width:100%; background:linear-gradient(90deg,#5b2a86,#c65b7c); transition:width .3s ease;"></div></div>
+    <p class="reveal" id="clickerKm" style="font-family:var(--display); font-size:1.6rem; color:var(--sunrise-gold);">6000 km</p>
+    <button class="btn reveal" id="clickerBtn">✈️ Remove 1 km of distance</button>
+    <p class="small mt" id="clickerMsg"></p>
+  </div>
+</section>
+
+<!-- GAME 8: BUILD YOUR PERFECT MORNING -->
+<section id="sec-buildmorning" data-nav="Morning">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Game 08</p>
+    <h2 class="big-title reveal" style="font-size:clamp(1.6rem,6vw,2.2rem);">Build your perfect morning</h2>
+    <p class="sub reveal mt" style="margin-bottom:14px;">Pick everything that belongs in it.</p>
+    <div class="chip-row reveal" id="morningChips"></div>
+    <div class="glass mt reveal" id="morningResult" style="display:none;"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5 — EFFORT TRACKER
+============================================================ -->
+<section id="sec-effort" data-nav="Усилия">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Your honest opinion, not mine</p>
+    <h2 class="big-title reveal" style="font-size:clamp(1.6rem,6vw,2.2rem); margin-bottom:10px;">Rate me. Actually rate me.</h2>
+    <p class="sub reveal" style="margin-bottom:22px;">I'm not going to fill these in myself and pretend I know the answer. You move the sliders to wherever you actually think I am right now. I'll see it, and it stays saved here.</p>
+    <div class="glass" style="text-align:left;" id="effortBox"></div>
+    <p class="small mt reveal">The goal isn't for me to score 100%. The goal is to keep showing up — and to actually know where you think I'm falling short.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6 — PROMISES
+============================================================ -->
+<section id="sec-promise" data-nav="Обещания">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Things I promise to keep doing</p>
+    <div class="grid" id="promiseGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 7 — INDIA x RUSSIA
+============================================================ -->
+<section id="sec-map" data-nav="Расстояние">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Chapter 07</p>
+    <div class="reveal" style="display:flex; align-items:center; justify-content:center; gap:18px; font-size:2.4rem; margin:20px 0;">
+      <span>🇮🇳</span>
+      <svg width="70" height="40" viewBox="0 0 70 40"><path d="M2 20 Q35 -10 68 20" stroke="var(--dawn-rose)" stroke-width="2" fill="none" stroke-dasharray="4 4"/><text x="30" y="15" font-size="14">❤️</text></svg>
+      <span>🇷🇺</span>
+    </div>
+    <p class="reveal" style="font-weight:600;">ROHIT</p>
+    <p class="small reveal">Different countries. Different time zones. Same stupid relationship.</p>
+    <p class="ru reveal mt-lg" style="font-size:1.3rem;">Однажды: Россия.</p>
+    <p class="sub reveal mt">Until the day Rohit arrives in Russia...</p>
+
+    <div class="timeline mt-lg reveal" style="max-width:420px;">
+      <div class="tl-item"><h4>Now</h4><p>Two screens, one time zone difference, zero patience.</p></div>
+      <div class="tl-item"><h4>Calls & random arguments</h4><p>Followed immediately by making up.</p></div>
+      <div class="tl-item"><h4>Missing each other</h4><p>More calls. More memories.</p></div>
+      <div class="tl-item"><h4>Growing anyway</h4><p>We're not waiting for our life to start. We're building it now.</p></div>
+      <div class="tl-item"><h4>🇷🇺 Russia</h4><p>One day. Not a countdown — a certainty.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 8 — OPEN WHEN LETTERS
+============================================================ -->
+<section id="sec-envelopes" data-nav="Письма">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Open when...</p>
+    <h2 class="big-title reveal" style="font-size:clamp(1.6rem,6vw,2.2rem); margin-bottom:20px;">A few for later.</h2>
+    <div class="grid cols-2" id="envGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 9 — TERMS & CONDITIONS + LOVE METER
+============================================================ -->
+<section id="sec-terms" data-nav="Контракт">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Legally binding-ish</p>
+    <button class="btn reveal" id="openTerms">Read the Boyfriend Terms & Conditions™</button>
+
+    <div class="mt-lg reveal">
+      <p class="eyebrow" style="margin-bottom:6px;">How much does Rohit love Vesta?</p>
+      <div class="love-meter-num" id="loveMeter">0%</div>
+      <button class="btn ghost small mt" id="loveMeterBtn">Calculate</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 10 — CONSTELLATION (secret stars already in bg, this is the "map")
+============================================================ -->
+<section id="sec-constellation" data-nav="Звёзды">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Look up</p>
+    <h2 class="big-title reveal" style="font-size:clamp(1.6rem,6vw,2.2rem);">Some stars have things to say.</h2>
+    <p class="sub reveal mt">Scroll back to the night sky at the very top and tap a few glowing stars. There's a constellation hiding in there for a girl named Vesta.</p>
+    <p class="small reveal mt" id="starFoundCount">0 / 8 found</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SPECIAL LETTER — JUST FOR HER
+============================================================ -->
+<section id="sec-specialletter" data-nav="Тебе">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Not part of the arcade. Not a joke. Just for you.</p>
+    <div id="sealWrap" class="reveal">
+      <div id="wax-seal">
+        <svg viewBox="0 0 100 100" width="90" height="90">
+          <circle cx="50" cy="50" r="46" fill="#c65b7c"/>
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#a8456a" stroke-width="2"/>
+          <g id="kittySeal"></g>
+        </svg>
+      </div>
+      <p class="small mt">Tap the seal to open it.</p>
+    </div>
+    <div id="specialLetterBody" class="hidden" style="text-align:left; margin-top:20px;"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 11 — FINAL
+============================================================ -->
+<section id="sec-final" class="finalScreen" data-nav="Финал">
+  <div class="section-inner" id="finalStage1">
+    <p class="eyebrow reveal">After all the games...</p>
+    <p class="sub reveal">After all the jokes.</p>
+    <p class="sub reveal">After all the slaps.</p>
+    <h1 class="big-title reveal mt-lg" style="font-size:clamp(2rem,8vw,3rem);">I choose you.</h1>
+    <p class="sub reveal mt">Not only when it's easy. Not only when everything feels exciting. Not only at the beginning.</p>
+    <p class="sub reveal mt" style="font-weight:600;">I want to keep choosing you. And I want my actions to prove it — not this website.</p>
+
+    <div class="mt-lg reveal">
+      <p class="eyebrow" style="margin-bottom:12px;">So, Vesta...<br>was this enough effort for one morning?</p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn" id="yesBtn">YES ❤️</button>
+        <button class="btn ghost" id="noBtn">NO, TRY HARDER 😈</button>
+      </div>
+      <p id="finalResp" class="small mt" style="min-height:24px;"></p>
+    </div>
+  </div>
+
+  <div class="section-inner hidden" id="finalStage2">
+    <div class="kitty-badge">🐱🎀❤️🎀🐱</div>
+    <p class="ru big-title" style="font-size:clamp(1.8rem,7vw,2.6rem); color:var(--sunrise-gold);">Доброе утро, моя любовь.</p>
+    <p class="big-title mt" style="font-size:clamp(1.6rem,6vw,2.2rem);">Я тебя люблю, Веста. ❤️</p>
+    <p class="sub mt-lg">Good morning, Vesta. I hope today is a little softer because you know your idiot boyfriend made an unnecessarily gigantic website for you.</p>
+    <p class="sub mt" style="font-weight:600;">Two years of distance. A lifetime of choosing you.</p>
+    <p class="letter-sig mt-lg">— Rohit 🇮🇳 → 🇷🇺 ❤️</p>
+    <p class="small mt-lg" id="missionComplete">Boyfriend effort: currently under construction. Love: fully operational.</p>
+  </div>
+</section>
+
+</div><!-- /app -->
+
+<!-- MODALS -->
+<div class="modal-backdrop" id="termsModal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:6px;">Official Rohit Boyfriend Terms & Conditions™</h3>
+    <p class="small" style="margin-bottom:12px;">Please read carefully. Or don't. It's mostly true anyway.</p>
+    <ol>
+      <li>Vesta is allowed to steal hoodies. All of them.</li>
+      <li>Vesta automatically wins approximately 83% of arguments.</li>
+      <li>Rohit must provide emotional support, even at 3am his time.</li>
+      <li>Random "I miss you" messages are legally mandatory.</li>
+      <li>Vesta is allowed unlimited forehead kisses (pending delivery infrastructure).</li>
+      <li>Rohit reserves the right to occasionally be stupid.</li>
+      <li>Vesta reserves the right to bully Rohit lovingly.</li>
+      <li>Long-distance sadness may be compensated with excessive calls.</li>
+      <li>Russia reunion is mandatory, not optional.</li>
+      <li>This love subscription automatically renews forever. No cancellation link exists.</li>
+    </ol>
+    <div class="modal-actions">
+      <button class="btn small" id="acceptTerms">I Accept ❤️</button>
+      <button class="btn ghost small" id="declineBtn">Decline</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="secretModal">
+  <div class="modal-box center">
+    <p class="eyebrow">Secret Level ❤️</p>
+    <h3 class="mt">You found the secret because apparently you're too good at finding things.</h3>
+    <p class="sub mt">Just like this — I hope our relationship keeps being a place where there's always something new to discover about each other. No matter how many kilometers are between us.</p>
+    <button class="btn small mt-lg" onclick="document.getElementById('secretModal').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
